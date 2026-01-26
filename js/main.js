@@ -21,7 +21,7 @@
     // ===================================
 
     // Replace this with your Google Apps Script Web App URL after deployment
-    const FORM_ENDPOINT = 'YOUR_GOOGLE_APPS_SCRIPT_URL';
+    const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyIHHXtK8TDNcbMDrhCfO2ODy8Kec-KoAOixOUGb_Dnni_QGtvHuOZxTb9I4dAffNQITA/exec';
 
     // ===================================
     // Initialization

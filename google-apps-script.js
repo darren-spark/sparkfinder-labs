@@ -15,7 +15,7 @@
 // ===================================
 
 // Your email address to receive notifications
-const NOTIFICATION_EMAIL = 'your-email@example.com';
+const NOTIFICATION_EMAIL = 'hello@sparkfinderlabs.com';
 
 // The ID of your Google Sheet (from the URL)
 // Example: https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID_HERE/edit
