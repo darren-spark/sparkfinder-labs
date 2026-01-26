@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SparkFinder Labs - Executive creativity training, collaboration workshops, and communication mastery for transformative business results.">
+    <title>SparkFinder Labs | Executive Development & Leadership Training</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="#" class="nav__logo">
+                <img src="images/logo.png" alt="SparkFinder Labs" class="nav__logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="nav__logo-text" style="display: none;">SparkFinder Labs</span>
+            </a>
+            <button class="nav__toggle" id="nav-toggle" aria-label="Toggle navigation">
+                <span class="nav__toggle-line"></span>
+                <span class="nav__toggle-line"></span>
+                <span class="nav__toggle-line"></span>
+            </button>
+            <ul class="nav__menu" id="nav-menu">
+                <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
+                <li class="nav__item"><a href="#services" class="nav__link">Services</a></li>
+                <li class="nav__item"><a href="#adhd-expertise" class="nav__link">ADHD Expertise</a></li>
+                <li class="nav__item"><a href="#approach" class="nav__link">Our Approach</a></li>
+                <li class="nav__item"><a href="contact.html" class="nav__link nav__link--cta">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero__background"></div>
+            <div class="container hero__content">
+                <div class="hero__logo-wrapper">
+                    <img src="images/logo.png" alt="SparkFinder Labs" class="hero__logo" id="hero-logo">
+                </div>
+                <h1 class="hero__title">Help Your Team Find Their Spark.</h1>
+                <p class="hero__subtitle">Transform your team's dynamics with tailored, interactive workshops. Spark innovation, elevate collaboration, and unlock your organization's potential.</p>
+                <a href="contact.html" class="btn btn--primary hero__cta">Contact Us</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about section" id="about">
+            <div class="container">
+                <div class="about__grid">
+                    <div class="about__content">
+                        <span class="section__label">About SparkFinder Labs</span>
+                        <h2 class="section__title">Where Academic Rigor Meets Real-World Results</h2>
+                        <p class="about__text">SparkFinder Labs is a boutique consulting practice that helps organizations unlock creativity, navigate complexity, and accelerate problem-solving through applied innovation.</p>
+                        <p class="about__text">We work with organizations, startup teams, nonprofit leaders, and corporate innovators to design leaner workflows, harness emerging AI tools, and generate actionable insights. Our approach is grounded in real-world experimentation and tailored strategy—not cookie-cutter templates. Whether at your office, a conference venue, or an off-site retreat, we bring engaging, hands-on workshops to any location for groups ranging from 10 to 1,000.</p>
+
+                        <div class="about__founder">
+                            <h3 class="about__founder-title">Chief Spark Officer</h3>
+                            <p class="about__text"><strong>Darren Smith</strong> founded SparkFinder Labs after building a dynamic career at the intersection of media, technology, and experiential learning. He has held product marketing roles at global companies like Adobe and IBM, worked in marketing and event operations at Major League Baseball, and is a two-time entrepreneur himself.</p>
+                            <p class="about__text">Alongside his consulting practice, Darren serves as Assistant Professor of Instruction at Texas State University, teaching senior-level capstone courses in strategy, leadership, and entrepreneurship. He also teaches Entrepreneurship and Innovation at the UT McCombs School of Business, where he's recognized for his hands-on, student-centered approach that emphasizes creative confidence and practical startup execution.</p>
+                            <p class="about__text">Currently completing his PhD at Oklahoma State University, Darren's research explores the intersection of ADHD, neurodiversity, and entrepreneurship. A long-time Austin resident, he remains deeply invested in community-centered innovation and inclusive venture support.</p>
+                        </div>
+                    </div>
+                    <div class="about__image" id="about-image">
+                        <div class="about__sticky">
+                            <div class="about__image-wrapper" id="headshot-wrapper">
+                                <img src="images/headshot.jpg" alt="Darren Smith - SparkFinder Labs Founder" class="about__headshot" onerror="this.parentElement.innerHTML='<div class=\'about__image-placeholder\'><span>Photo</span></div>';">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services section section--gray" id="services">
+            <div class="container">
+                <span class="section__label section__label--center">Our Services</span>
+                <h2 class="section__title section__title--center">Transform Offsites Into Outta Sight</h2>
+                <p class="section__subtitle">We offer tailored workshops and training programs designed to elevate teams and transform organizations of all sizes.</p>
+
+                <div class="services__grid">
+                    <div class="service-card">
+                        <div class="service-card__icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                                <circle cx="12" cy="12" r="4"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-card__title">Executive Creativity Training</h3>
+                        <p class="service-card__description">Unlock innovative thinking patterns and develop the creative confidence to generate breakthrough ideas. Our research-backed techniques help leaders see opportunities others miss.</p>
+                        <ul class="service-card__features">
+                            <li>Design thinking workshops</li>
+                            <li>Innovation mindset development</li>
+                            <li>Creative problem-solving frameworks</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-card__icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-card__title">Collaboration Workshops</h3>
+                        <p class="service-card__description">Build high-performing teams that leverage diverse perspectives and work together seamlessly. Transform group dynamics and create cultures of productive collaboration.</p>
+                        <ul class="service-card__features">
+                            <li>Team dynamics assessment</li>
+                            <li>Cross-functional alignment</li>
+                            <li>Conflict resolution strategies</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-card__icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                <line x1="9" y1="10" x2="15" y2="10"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-card__title">Communication Mastery</h3>
+                        <p class="service-card__description">Influence and inspire through powerful communication. Master the art of executive presence, storytelling, and persuasion to drive action and alignment.</p>
+                        <ul class="service-card__features">
+                            <li>Executive presence coaching</li>
+                            <li>Persuasive storytelling</li>
+                            <li>Stakeholder communication</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-card__icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/>
+                                <path d="M12 11v4"/>
+                                <path d="M8 15h8"/>
+                                <rect x="6" y="15" width="12" height="7" rx="1"/>
+                                <circle cx="9" cy="18.5" r="0.5" fill="currentColor"/>
+                                <circle cx="12" cy="18.5" r="0.5" fill="currentColor"/>
+                                <circle cx="15" cy="18.5" r="0.5" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-card__title">AI Training for Teams</h3>
+                        <p class="service-card__description">Harness emerging AI tools to design leaner workflows and generate more actionable insights. We help teams move from AI-curious to AI-confident with practical, hands-on training.</p>
+                        <ul class="service-card__features">
+                            <li>AI-integrated workflow design</li>
+                            <li>Practical tool adoption strategies</li>
+                            <li>From pilot to production</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why SparkFinder Section -->
+        <section class="why section" id="why">
+            <div class="container">
+                <span class="section__label section__label--center">Why SparkFinder Labs</span>
+                <h2 class="section__title section__title--center">The SparkFinder Difference</h2>
+
+                <div class="why__grid">
+                    <div class="why-card">
+                        <div class="why-card__number">01</div>
+                        <h3 class="why-card__title">Academic Rigor Meets Real-World Application</h3>
+                        <p class="why-card__text">Our frameworks are built on peer-reviewed research and tested in actual business environments. You get methodologies that are both theoretically sound and practically proven.</p>
+                    </div>
+
+                    <div class="why-card">
+                        <div class="why-card__number">02</div>
+                        <h3 class="why-card__title">Research-Backed Methodologies</h3>
+                        <p class="why-card__text">Every technique we teach comes from rigorous academic study. No fads, no gimmicks—just approaches that have been validated through systematic research.</p>
+                    </div>
+
+                    <div class="why-card">
+                        <div class="why-card__number">03</div>
+                        <h3 class="why-card__title">Customized Approach</h3>
+                        <p class="why-card__text">We don't believe in one-size-fits-all solutions. Every engagement begins with understanding your unique challenges, culture, and goals.</p>
+                    </div>
+
+                    <div class="why-card">
+                        <div class="why-card__number">04</div>
+                        <h3 class="why-card__title">Top Business School Frameworks</h3>
+                        <p class="why-card__text">Benefit from methodologies developed and refined at institutions like UT McCombs—world-class thinking made accessible for your organization.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADHD Executive Expertise Section -->
+        <section class="adhd section section--gray" id="adhd-expertise">
+            <div class="container">
+                <div class="adhd__grid">
+                    <div class="adhd__content">
+                        <span class="section__label">Specialized Expertise</span>
+                        <h2 class="section__title">Designed for How High-Performers Actually Think</h2>
+                        <p class="adhd__text">Many of the most successful entrepreneurs, executives, and innovators share a common trait: ADHD. Yet most leadership development programs ignore—or work against—how these minds actually function.</p>
+                        <p class="adhd__text">Our founder's doctoral research focuses specifically on ADHD and entrepreneurship, examining how neurodivergent leaders can leverage their unique cognitive patterns rather than fight against them.</p>
+                        <p class="adhd__text">This research-backed understanding informs everything we do, creating programs that work <em>with</em> your brain, not against it.</p>
+                    </div>
+                    <div class="adhd__features">
+                        <div class="adhd-feature">
+                            <div class="adhd-feature__icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                                </svg>
+                            </div>
+                            <div class="adhd-feature__content">
+                                <h4>Hyperfocus-Friendly Formats</h4>
+                                <p>Sessions designed to harness intense focus periods rather than fighting attention patterns.</p>
+                            </div>
+                        </div>
+                        <div class="adhd-feature">
+                            <div class="adhd-feature__icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 6v6l4 2"/>
+                                </svg>
+                            </div>
+                            <div class="adhd-feature__content">
+                                <h4>Action-Oriented Learning</h4>
+                                <p>Minimal lecture, maximum doing. Immediate application keeps engagement high.</p>
+                            </div>
+                        </div>
+                        <div class="adhd-feature">
+                            <div class="adhd-feature__icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                                </svg>
+                            </div>
+                            <div class="adhd-feature__content">
+                                <h4>Research-Backed Strategies</h4>
+                                <p>Techniques grounded in neuroscience and validated through rigorous academic study.</p>
+                            </div>
+                        </div>
+                        <div class="adhd-feature">
+                            <div class="adhd-feature__icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                </svg>
+                            </div>
+                            <div class="adhd-feature__content">
+                                <h4>Strengths-Based Approach</h4>
+                                <p>Focus on leveraging creativity, energy, and big-picture thinking as competitive advantages.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Approach Section -->
+        <section class="approach section" id="approach">
+            <div class="container">
+                <span class="section__label section__label--center">Our Approach</span>
+                <h2 class="section__title section__title--center">A Systematic Path to Transformation</h2>
+                <p class="section__subtitle">Our proven four-phase methodology ensures lasting change and measurable outcomes.</p>
+
+                <div class="approach__timeline">
+                    <div class="approach__step">
+                        <div class="approach__step-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                        </div>
+                        <div class="approach__step-content">
+                            <h3 class="approach__step-title">Discovery</h3>
+                            <p class="approach__step-text">We begin by deeply understanding your organization's current state, challenges, and aspirations through interviews, assessments, and analysis.</p>
+                        </div>
+                    </div>
+
+                    <div class="approach__step">
+                        <div class="approach__step-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+                                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+                                <path d="M2 2l7.586 7.586"/>
+                                <circle cx="11" cy="11" r="2"/>
+                            </svg>
+                        </div>
+                        <div class="approach__step-content">
+                            <h3 class="approach__step-title">Design</h3>
+                            <p class="approach__step-text">We craft a customized program that addresses your specific needs, selecting the most effective frameworks and techniques for your context.</p>
+                        </div>
+                    </div>
+
+                    <div class="approach__step">
+                        <div class="approach__step-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                            </svg>
+                        </div>
+                        <div class="approach__step-content">
+                            <h3 class="approach__step-title">Deliver</h3>
+                            <p class="approach__step-text">We execute engaging, interactive sessions that combine learning with practical application. Participants leave with actionable tools they can use immediately.</p>
+                        </div>
+                    </div>
+
+                    <div class="approach__step">
+                        <div class="approach__step-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="20" x2="18" y2="10"/>
+                                <line x1="12" y1="20" x2="12" y2="4"/>
+                                <line x1="6" y1="20" x2="6" y2="14"/>
+                            </svg>
+                        </div>
+                        <div class="approach__step-content">
+                            <h3 class="approach__step-title">Measure</h3>
+                            <p class="approach__step-text">We track outcomes and gather feedback to quantify impact. This data-driven approach ensures accountability and enables continuous improvement.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results section" id="results">
+            <div class="container">
+                <span class="section__label section__label--center">Results & Impact</span>
+                <h2 class="section__title section__title--center">Driving Measurable Change</h2>
+
+                <div class="results__metrics">
+                    <div class="metric">
+                        <span class="metric__number">95%</span>
+                        <span class="metric__label">Participant Satisfaction</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric__number">40%</span>
+                        <span class="metric__label">Improvement in Team Collaboration Scores</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric__number">3x</span>
+                        <span class="metric__label">Increase in Idea Generation</span>
+                    </div>
+                </div>
+
+                <div class="testimonials">
+                    <div class="testimonial">
+                        <blockquote class="testimonial__quote">
+                            "SparkFinder Labs transformed how our leadership team approaches problem-solving. The frameworks are practical and the results speak for themselves."
+                        </blockquote>
+                        <div class="testimonial__author">
+                            <span class="testimonial__name">— Senior Executive</span>
+                            <span class="testimonial__company">Fortune 500 Company</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Insights Preview Section -->
+        <section class="insights section section--gray" id="insights">
+            <div class="container">
+                <span class="section__label section__label--center">Insights</span>
+                <h2 class="section__title section__title--center">Thought Leadership</h2>
+                <p class="section__subtitle">Explore our latest thinking on creativity, collaboration, and communication.</p>
+
+                <div class="insights__grid">
+                    <article class="insight-card">
+                        <div class="insight-card__category">Creativity</div>
+                        <h3 class="insight-card__title">Why Your Best Ideas Come in the Shower (And How to Replicate That at Work)</h3>
+                        <p class="insight-card__excerpt">The science behind incubation periods and how to design your work environment to maximize creative breakthroughs.</p>
+                        <span class="insight-card__link">Coming Soon</span>
+                    </article>
+
+                    <article class="insight-card">
+                        <div class="insight-card__category">Collaboration</div>
+                        <h3 class="insight-card__title">The Hidden Cost of "Quick Sync" Meetings</h3>
+                        <p class="insight-card__excerpt">Research reveals that most collaborative time is wasted. Here's how to make every meeting count.</p>
+                        <span class="insight-card__link">Coming Soon</span>
+                    </article>
+
+                    <article class="insight-card">
+                        <div class="insight-card__category">Communication</div>
+                        <h3 class="insight-card__title">Executive Presence in a Virtual World</h3>
+                        <p class="insight-card__excerpt">How to command attention and inspire action when you're just another box on a screen.</p>
+                        <span class="insight-card__link">Coming Soon</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta section">
+            <div class="container cta__content">
+                <h2 class="cta__title">Ready to Transform Your Organization?</h2>
+                <p class="cta__text">Let's discuss how SparkFinder Labs can help you unlock creativity, strengthen collaboration, and master communication.</p>
+                <a href="contact.html" class="btn btn--primary btn--large">Start the Conversation</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__brand">
+                    <img src="images/logo.png" alt="SparkFinder Labs" class="footer__logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="footer__logo-text" style="display: none;">SparkFinder Labs</span>
+                    <p class="footer__tagline">Igniting potential through research-backed executive development.</p>
+                </div>
+
+                <div class="footer__links">
+                    <h4 class="footer__heading">Quick Links</h4>
+                    <ul class="footer__menu">
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#adhd-expertise">ADHD Expertise</a></li>
+                        <li><a href="#approach">Our Approach</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__contact">
+                    <h4 class="footer__heading">Contact</h4>
+                    <p><a href="mailto:hello@sparkfinderlabs.com">hello@sparkfinderlabs.com</a></p>
+                </div>
+
+                <div class="footer__social">
+                    <h4 class="footer__heading">Connect</h4>
+                    <div class="social-links">
+                        <a href="https://linkedin.com/company/sparkfinderlabs" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer__bottom">
+                <p>&copy; <span id="current-year"></span> SparkFinder Labs. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
