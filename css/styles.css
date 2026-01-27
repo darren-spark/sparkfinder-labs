@@ -469,6 +469,7 @@ ul {
     align-items: center;
     gap: var(--spacing-lg);
     position: relative;
+    align-self: stretch;
 }
 
 .about__image-wrapper {
@@ -485,10 +486,6 @@ ul {
 }
 
 /* Sticky container for the headshot */
-.about__image {
-    position: relative;
-}
-
 .about__sticky {
     position: sticky;
     top: 100px;
@@ -1000,8 +997,9 @@ ul {
 }
 
 .footer__logo {
-    height: 36px;
+    height: 60px;
     margin-bottom: var(--spacing-md);
+    filter: brightness(0) invert(1);
 }
 
 .footer__logo-text {
