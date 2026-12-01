@@ -274,6 +274,7 @@ a { color: inherit; }
     align-items: center;
     gap: 4px;
 }
+.brand, .nav__link { white-space: nowrap; }
 .nav__link {
     display: inline-flex;
     align-items: center;
@@ -316,7 +317,7 @@ a { color: inherit; }
 
 .nav__toggle { display: none; }
 
-@media (max-width: 900px) {
+@media (max-width: 1040px) {
     .nav__toggle { display: inline-grid; }
     .nav__menu {
         position: fixed;
@@ -516,6 +517,10 @@ a { color: inherit; }
     box-shadow: var(--shadow);
     border-color: var(--spark-bright);
 }
+.offer--big { padding: clamp(26px, 4vw, 44px); }
+.offer--big .h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.offer--big p { font-size: 1.08rem; }
+.offer--big .checks { margin-top: 20px; }
 .offer__icon {
     display: grid;
     place-items: center;

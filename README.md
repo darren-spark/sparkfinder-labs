@@ -24,9 +24,10 @@ A professional, lightweight consulting website built with pure HTML5, CSS3, and 
 ```
 sparkfinder-labs/
 ├── index.html              # Home page
-├── workshops.html          # Team workshops
-├── ai-training.html        # AI training
-├── coaching.html           # Executive coaching
+├── ai-training.html        # AI training for researchers and teams (lead offer)
+├── speaking.html           # Talks on ADHD and neurodiversity at work (lead offer)
+├── workshops.html          # Team workshops (also offered)
+├── coaching.html           # Executive coaching (also offered)
 ├── contact.html            # Contact page with the lead form
 ├── css/
 │   └── styles.css          # All styles
@@ -75,12 +76,14 @@ Replace `images/headshot-800.jpg` with a portrait photo about 800 pixels wide.
 ### Editing content
 
 All text is in the HTML files. The header and footer are repeated on every page,
-so a change to the menu or footer needs to be made in all five files.
+so a change to the menu or footer needs to be made in all six files.
 
 | What | Where |
 |------|-------|
 | Home headline and buttons | `index.html`, `<section class="hero">` |
-| Three service cards | `index.html`, `id="services"` |
+| Two lead offers | `index.html`, `id="services"` |
+| Also offered (workshops, coaching) | `index.html`, `id="more"` |
+| Talk topics | `speaking.html`, `id="topics"` |
 | Recent work list | `index.html` (`id="work"`) and `ai-training.html` |
 | About Darren | `index.html`, `id="about"` |
 | Common questions | `index.html`, `id="faq"` |
