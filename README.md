@@ -23,18 +23,26 @@ A professional, lightweight consulting website built with pure HTML5, CSS3, and 
 
 ```
 sparkfinder-labs/
-├── index.html              # Main landing page
-├── contact.html            # Contact page with form
+├── index.html              # Home page
+├── ai-training.html        # AI training for researchers and teams (lead offer)
+├── speaking.html           # Talks on ADHD and neurodiversity at work (lead offer)
+├── workshops.html          # Team workshops (also offered)
+├── coaching.html           # Executive coaching (also offered)
+├── contact.html            # Contact page with the lead form
 ├── css/
 │   └── styles.css          # All styles
 ├── js/
-│   └── main.js             # JavaScript functionality
+│   └── main.js             # Menu, light/dark theme, contact form
 ├── images/
-│   ├── logo.png            # Your logo (add this)
-│   ├── headshot.jpg        # Founder photo (add this)
-│   └── icons/              # Service icons (optional)
+│   ├── headshot-800.jpg    # Photo used on the home page
+│   ├── headshot.jpg        # Full-size original photo
+│   ├── favicon.svg         # Browser tab icon (favicon.png is the fallback)
+│   ├── og.png              # Preview image for LinkedIn, Slack, and texts
+│   └── logo.png            # Original logo file (the site header draws the logo in code)
+├── sitemap.xml             # Page list for search engines
+├── robots.txt              # Points search engines to the sitemap
 ├── google-apps-script.js   # Form backend code (for Google)
-├── CNAME                   # Custom domain (edit this)
+├── CNAME                   # Custom domain
 └── README.md               # This file
 ```
 
@@ -42,65 +50,52 @@ sparkfinder-labs/
 
 ## Customization Guide
 
-### Adding Your Logo
+### The look
 
-1. Save your logo as `images/logo.png`
-2. Recommended size: 200x50 pixels (or similar aspect ratio)
-3. Use a transparent PNG for best results
+The site has its own look, taken from the logo: deep navy, burnt orange, and serif headlines (Fraunces).
+It stays tied to [dar.ren](https://dar.ren) through the warm paper background, Inter body text, and rounded cards.
 
-### Adding Your Headshot
+### Changing colors
 
-1. Save your photo as `images/headshot.jpg`
-2. Recommended size: 400x400 pixels (square)
-3. The image will be cropped to a square in the about section
-
-### Updating Contact Information
-
-Edit these files to update contact details:
-
-**index.html** (footer section):
-```html
-<p><a href="mailto:your-email@example.com">your-email@example.com</a></p>
-<p><a href="tel:+15551234567">(555) 123-4567</a></p>
-```
-
-**contact.html** (contact info section):
-```html
-<a href="mailto:your-email@example.com">your-email@example.com</a>
-<a href="tel:+15551234567">(555) 123-4567</a>
-```
-
-### Updating Social Media Links
-
-Find the social media section in the footer of both `index.html` and `contact.html`:
-```html
-<a href="https://linkedin.com/in/your-profile" class="social-link" aria-label="LinkedIn">
-<a href="https://twitter.com/your-handle" class="social-link" aria-label="Twitter">
-```
-
-### Changing Colors
-
-Edit `css/styles.css` and modify the CSS variables at the top:
+Edit the variables at the top of `css/styles.css`. Light mode is in `:root`. Dark mode is set twice
+right below it (once for the toggle, once for the visitor's system setting), so change both.
 
 ```css
 :root {
-    --color-primary: #1a365d;      /* Navy blue - main brand color */
-    --color-accent: #d97706;       /* Gold/amber - buttons, highlights */
-    --color-text: #1e293b;         /* Dark charcoal - body text */
+    --bg: #f6f4ef;      /* Page background */
+    --ink: #0b1030;     /* Navy text */
+    --spark: #b84a00;   /* Orange for buttons and links */
+    --navy: #0b1030;    /* Dark hero and call-to-action panels */
 }
 ```
 
-### Editing Content
+### Changing the photo
 
-All text content is in the HTML files. Key sections:
+Replace `images/headshot-800.jpg` with a portrait photo about 800 pixels wide.
 
-| Section | Location | What to Edit |
-|---------|----------|--------------|
-| Hero headline | `index.html` line ~35 | Main tagline |
-| About text | `index.html` line ~50-70 | Company description, credentials |
-| Services | `index.html` line ~90-140 | Service offerings |
-| Metrics | `index.html` line ~200 | Results numbers |
-| Testimonial | `index.html` line ~215 | Client quote |
+### Editing content
+
+All text is in the HTML files. The header and footer are repeated on every page,
+so a change to the menu or footer needs to be made in all six files.
+
+| What | Where |
+|------|-------|
+| Home headline and buttons | `index.html`, `<section class="hero">` |
+| Two lead offers | `index.html`, `id="services"` |
+| Also offered (workshops, coaching) | `index.html`, `id="more"` |
+| Talk topics | `speaking.html`, `id="topics"` |
+| Recent work list | `index.html` (`id="work"`) and `ai-training.html` |
+| About Darren | `index.html`, `id="about"` |
+| Common questions | `index.html`, `id="faq"` |
+| Form fields | `contact.html` |
+
+### How leads reach the form
+
+Buttons link to `contact.html?topic=...`, which pre-picks "What do you need help with?" on the form.
+The `topic` value must match an `<option value="...">` in `contact.html`.
+
+The form also asks for group size and timing. Those two answers are added to the top of the message,
+so the Google Sheet and email need no changes.
 
 ---
 
@@ -209,25 +204,14 @@ Add these records at your domain registrar:
 
 ---
 
-## Adding a Calendly Widget (Optional)
+## Adding a Booking Link (Optional)
 
-To add scheduling functionality:
-
-1. Sign up at [Calendly](https://calendly.com)
-2. Set up your availability
-3. Get your embed code
-4. In `contact.html`, replace the schedule-card section:
+To let people book a call directly, add a link to your scheduling page in the side card of `contact.html`:
 
 ```html
-<div class="schedule-card">
-    <h3>Schedule a Call</h3>
-    <!-- Calendly inline widget begin -->
-    <div class="calendly-inline-widget"
-         data-url="https://calendly.com/YOUR_USERNAME/30min"
-         style="min-width:320px;height:630px;">
-    </div>
-    <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
-    <!-- Calendly inline widget end -->
+<div>
+    <h3>Book a call</h3>
+    <a class="text-link" href="https://calendly.com/YOUR_USERNAME/30min">Pick a time</a>
 </div>
 ```
 
@@ -250,8 +234,7 @@ This website is designed with security in mind:
 The site is already optimized, but you can further improve:
 
 1. **Compress images**: Use tools like [TinyPNG](https://tinypng.com)
-2. **Add a favicon**: Save as `favicon.ico` in the root folder
-3. **Enable caching**: GitHub Pages handles this automatically
+2. **Enable caching**: GitHub Pages handles this automatically
 
 ---
 
