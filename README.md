@@ -122,6 +122,7 @@ The contact form posts to a Cloudflare Worker, which screens out spam and forwar
 5. Copy the entire contents of `google-apps-script.js` and paste it
 6. Open Project Settings (gear icon) → Script Properties and add:
    - `SPREADSHEET_ID`: the Sheet ID from Step 1
+   - `NOTIFICATION_EMAIL`: the inbox to alert. Use the account's primary address, not an alias of it, or Gmail keeps the alerts out of the inbox.
    - `SHARED_SECRET`: a long random value (`openssl rand -hex 32`). The Worker in Step 5 gets the same value.
 
 Never put the secret in the code. This repository is public.

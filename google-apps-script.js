@@ -10,6 +10,7 @@
  *
  * SETUP (Project Settings > Script Properties):
  *   SHARED_SECRET   - same value as the Worker's SHARED_SECRET secret (required)
+ *   NOTIFICATION_EMAIL - inbox to alert (optional; primary address, not an alias)
  *   SPREADSHEET_ID  - ID of the Google Sheet (from its URL) (required unless
  *                     set in the constant below)
  *
@@ -21,6 +22,9 @@
 // ===================================
 
 // Your email address to receive notifications
+// Fallback only. Set the NOTIFICATION_EMAIL script property to the inbox that
+// should be alerted. Use the account's primary address, not an alias of it:
+// Gmail keeps mail you send to your own alias out of the inbox.
 const NOTIFICATION_EMAIL = 'hello@sparkfinderlabs.com';
 
 // Fallback only. Prefer the SPREADSHEET_ID script property.
@@ -285,6 +289,10 @@ function reject(reason, raw) {
 /**
  * Sends email notification for a validated inquiry
  */
+function getNotificationEmail() {
+  return PropertiesService.getScriptProperties().getProperty('NOTIFICATION_EMAIL') || NOTIFICATION_EMAIL;
+}
+
 function sendNotificationEmail(submission) {
   const subject = `New Contact Form Submission - ${submission.inquiry_type}`;
 
@@ -348,7 +356,7 @@ ${submission.message}
 Submitted on ${new Date().toLocaleString()}
   `;
 
-  GmailApp.sendEmail(NOTIFICATION_EMAIL, subject, plainBody, {
+  GmailApp.sendEmail(getNotificationEmail(), subject, plainBody, {
     htmlBody: htmlBody,
     name: 'SparkFinder Labs Website',
     replyTo: submission.email
@@ -360,7 +368,7 @@ Submitted on ${new Date().toLocaleString()}
  */
 function sendCapAlert() {
   GmailApp.sendEmail(
-    NOTIFICATION_EMAIL,
+    getNotificationEmail(),
     'Contact form: hourly email cap reached',
     'More than ' + MAX_EMAILS_PER_HOUR + ' inquiries arrived this hour. ' +
     'New ones are still being saved to the "' + SHEET_NAME + '" tab, marked ' +
