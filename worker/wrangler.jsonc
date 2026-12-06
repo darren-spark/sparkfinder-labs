@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sparkfinder-contact",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "vars": {
+    // Origins allowed to submit the form
+    "ALLOWED_ORIGINS": "https://sparkfinderlabs.com,https://www.sparkfinderlabs.com"
+  },
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      "namespace_id": "4301",
+      // 5 submissions per visitor IP per minute
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ]
+  // Secrets (not stored here): TURNSTILE_SECRET, APPS_SCRIPT_URL, SHARED_SECRET
+  //   npx wrangler secret put TURNSTILE_SECRET
+}

@@ -85,18 +85,18 @@
                             <div class="form__row">
                                 <div class="field">
                                     <label for="name">Your name</label>
-                                    <input type="text" id="name" name="name" autocomplete="name" required>
+                                    <input type="text" id="name" name="name" autocomplete="name" maxlength="100" required>
                                 </div>
                                 <div class="field">
                                     <label for="email">Email</label>
-                                    <input type="email" id="email" name="email" autocomplete="email" required>
+                                    <input type="email" id="email" name="email" autocomplete="email" maxlength="254" required>
                                 </div>
                             </div>
 
                             <div class="form__row">
                                 <div class="field">
                                     <label for="company">Company or school <span class="opt">(optional)</span></label>
-                                    <input type="text" id="company" name="company" autocomplete="organization">
+                                    <input type="text" id="company" name="company" autocomplete="organization" maxlength="150">
                                 </div>
                                 <div class="field">
                                     <label for="inquiry-type">What do you need help with?</label>
@@ -125,19 +125,22 @@
                                 </div>
                                 <div class="field">
                                     <label for="timing">When? <span class="opt">(optional)</span></label>
-                                    <input type="text" id="timing" name="timing" placeholder="A date or a rough month">
+                                    <input type="text" id="timing" name="timing" maxlength="100" placeholder="A date or a rough month">
                                 </div>
                             </div>
 
                             <div class="field">
                                 <label for="message">What's going on, and what do you want to change?</label>
-                                <textarea id="message" name="message" rows="5" required></textarea>
+                                <textarea id="message" name="message" rows="5" maxlength="4500" required></textarea>
                             </div>
 
                             <div class="hp" aria-hidden="true">
                                 <label for="website">Leave this blank</label>
                                 <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
                             </div>
+
+                            <!-- Cloudflare Turnstile spam check (usually invisible) -->
+                            <div id="turnstile-widget"></div>
 
                             <button type="submit" class="btn btn--primary btn--full" id="submit-btn">
                                 <span class="btn__text">Send message</span>
@@ -215,5 +218,6 @@
     </footer>
 
     <script src="js/main.js"></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" async defer></script>
 </body>
 </html>

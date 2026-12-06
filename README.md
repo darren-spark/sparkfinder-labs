@@ -99,9 +99,9 @@ so the Google Sheet and email need no changes.
 
 ---
 
-## Form Backend Setup (Google Apps Script)
+## Form Backend Setup (Cloudflare Worker + Google Apps Script)
 
-The contact form sends submissions to Google Sheets and sends email notifications using Google Apps Script.
+The contact form posts to a Cloudflare Worker, which screens out spam and forwards real inquiries to Google Apps Script. The script saves them to Google Sheets and sends an email notification.
 
 ### Step 1: Create a Google Sheet
 
@@ -120,11 +120,11 @@ The contact form sends submissions to Google Sheets and sends email notification
 3. Name the project "SparkFinder Labs Form Handler"
 4. Delete the default code in `Code.gs`
 5. Copy the entire contents of `google-apps-script.js` and paste it
-6. Update the configuration at the top:
-   ```javascript
-   const NOTIFICATION_EMAIL = 'your-email@example.com';
-   const SPREADSHEET_ID = 'your-sheet-id-from-step-1';
-   ```
+6. Open Project Settings (gear icon) → Script Properties and add:
+   - `SPREADSHEET_ID`: the Sheet ID from Step 1
+   - `SHARED_SECRET`: a long random value (`openssl rand -hex 32`). The Worker in Step 5 gets the same value.
+
+Never put the secret in the code. This repository is public.
 
 ### Step 3: Test the Script
 
@@ -138,23 +138,28 @@ The contact form sends submissions to Google Sheets and sends email notification
 1. Click "Deploy" → "New deployment"
 2. Click the gear icon → "Web app"
 3. Configure:
-   - Description: "Contact Form Handler v1"
    - Execute as: "Me"
    - Who has access: "Anyone"
 4. Click "Deploy"
-5. Copy the Web App URL
+5. Copy the Web App URL. Keep it private: it goes into the Worker as a secret, not into the site.
 
-### Step 5: Connect to Website
+### Step 5: Deploy the Cloudflare Worker
 
-1. Open `js/main.js`
-2. Find this line near the top:
-   ```javascript
-   const FORM_ENDPOINT = 'YOUR_GOOGLE_APPS_SCRIPT_URL';
-   ```
-3. Replace with your Web App URL:
-   ```javascript
-   const FORM_ENDPOINT = 'https://script.google.com/macros/s/YOUR_ID/exec';
-   ```
+The site never talks to Apps Script directly. It posts to the Worker in `worker/`, which checks the Cloudflare Turnstile token, rate-limits by visitor, validates the fields, and forwards the inquiry to Apps Script with the shared secret. Posts that reach the script without the secret are rejected and logged to the "Rejected" tab.
+
+```bash
+cd worker
+npm install
+npx wrangler login
+npx wrangler secret put TURNSTILE_SECRET   # Turnstile widget secret key
+npx wrangler secret put SHARED_SECRET      # same value as the script property
+npx wrangler secret put APPS_SCRIPT_URL    # Web App URL from Step 4
+npx wrangler deploy
+```
+
+`js/main.js` holds the two public values: the Worker URL (`FORM_ENDPOINT`) and the Turnstile site key (`TURNSTILE_SITE_KEY`).
+
+To test the Worker locally, see the notes at the top of `worker/test/run.mjs`.
 
 ### Testing the Form
 

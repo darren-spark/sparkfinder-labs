@@ -6,8 +6,12 @@
 (function () {
     'use strict';
 
-    // Google Apps Script Web App URL that receives contact form posts
-    const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyIHHXtK8TDNcbMDrhCfO2ODy8Kec-KoAOixOUGb_Dnni_QGtvHuOZxTb9I4dAffNQITA/exec';
+    // The contact form posts to the Cloudflare Worker in worker/, which checks
+    // Turnstile and forwards to Google Apps Script. Both values are public.
+    const FORM_ENDPOINT = 'https://sparkfinder-contact.darren-afb.workers.dev';
+    const TURNSTILE_SITE_KEY = '0x4AAAAAAGjE8cfn_8ZAmxCC';
+
+    let turnstileWidgetId = null;
 
     const root = document.documentElement;
 
@@ -106,6 +110,26 @@
         }
 
         form.addEventListener('submit', handleFormSubmit);
+        renderTurnstile();
+    }
+
+    // Turnstile's script loads async, so render from whichever side is ready last.
+    function renderTurnstile() {
+        const container = document.getElementById('turnstile-widget');
+        if (!container || turnstileWidgetId !== null || !window.turnstile) return;
+
+        turnstileWidgetId = window.turnstile.render(container, {
+            sitekey: TURNSTILE_SITE_KEY,
+            action: 'contact',
+            theme: 'auto'
+        });
+    }
+    window.onTurnstileLoad = renderTurnstile;
+
+    function resetTurnstile() {
+        if (window.turnstile && turnstileWidgetId !== null) {
+            window.turnstile.reset(turnstileWidgetId);
+        }
     }
 
     async function handleFormSubmit(e) {
@@ -129,6 +153,17 @@
             return;
         }
 
+        const fallbackError = 'Something went wrong. Please try again or email hello@sparkfinderlabs.com.';
+
+        // The spam check must have finished before we can send
+        const turnstileToken = (window.turnstile && turnstileWidgetId !== null)
+            ? window.turnstile.getResponse(turnstileWidgetId)
+            : '';
+        if (!turnstileToken) {
+            showError(status, 'Still checking your browser. Please wait a moment and press Send again.');
+            return;
+        }
+
         submitBtn.disabled = true;
         btnText.style.display = 'none';
         btnLoading.style.display = 'inline-flex';
@@ -146,24 +181,33 @@
             company: value('company'),
             inquiry_type: value('inquiry_type'),
             message: (extras.length ? extras.join('\n') + '\n\n' : '') + value('message'),
-            timestamp: new Date().toISOString()
+            website: '',
+            turnstileToken: turnstileToken
         };
 
         try {
-            await fetch(FORM_ENDPOINT, {
+            const response = await fetch(FORM_ENDPOINT, {
                 method: 'POST',
-                mode: 'no-cors', // Required for Google Apps Script
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(data)
             });
 
-            // With no-cors the response can't be read, so a completed request counts as sent
-            showSuccess(status);
-            form.reset();
+            let result = null;
+            try { result = await response.json(); } catch (parseError) { result = null; }
+
+            if (response.ok && result && result.ok) {
+                showSuccess(status);
+                form.reset();
+            } else {
+                showError(status, (result && result.error) || fallbackError);
+            }
         } catch (error) {
             console.error('Form submission error:', error);
-            showError(status, 'Something went wrong. Please try again or email hello@sparkfinderlabs.com.');
+            showError(status, fallbackError);
         } finally {
+            // A Turnstile token works once, so get a fresh one for any retry
+            resetTurnstile();
+
             submitBtn.disabled = false;
             btnText.style.display = 'inline';
             btnLoading.style.display = 'none';
