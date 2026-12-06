@@ -225,13 +225,28 @@ To let people book a call directly, add a link to your scheduling page in the si
 
 ## Security Features
 
-This website is designed with security in mind:
+The pages are static, but the contact form has a backend, and that backend is the attack surface. Each item below is enforced by a check in `qa/security-check.mjs` or `worker/test/run.mjs`.
 
-- **No server-side code**: Static sites have no server attack vectors
-- **HTTPS enforced**: GitHub Pages provides free SSL certificates
-- **Form validation**: Client-side validation prevents common issues
-- **Input sanitization**: Google Apps Script sanitizes all inputs
-- **No exposed API keys**: Form endpoint is a public URL by design
+- **HTTPS enforced**: GitHub Pages provides the certificate
+- **Backend address is private**: the Apps Script URL lives only in the Worker's secrets, never in files served to browsers
+- **Shared secret**: Apps Script rejects any post that does not carry the secret the Worker adds
+- **Bot check**: the Worker verifies a Cloudflare Turnstile token server-side before forwarding
+- **Rate limit and origin check**: 5 posts a minute per visitor, and only from sparkfinderlabs.com
+- **Server-side validation**: field lengths, email format, and inquiry type are checked in the Worker and again in Apps Script. Browser validation is a convenience only
+- **Spreadsheet safety**: values that start with `=`, `+`, `-`, or `@` are stored as text so they cannot run as formulas
+- **Email cap**: at most 20 notification emails an hour
+
+### Security checks
+
+```bash
+node qa/security-check.mjs          # static checks, run before every push
+node qa/security-check.mjs --live   # also probes the deployed Worker and site
+cd worker && npm test               # abuse tests against a local Worker (see worker/test/run.mjs)
+```
+
+GitHub Actions (`.github/workflows/qa.yml`) runs all three on every push and pull request, and repeats the live probes every Monday.
+
+The original form had none of these protections: the Apps Script URL was in `js/main.js`, the script accepted anything posted to it, and this section claimed otherwise. If you change the form, the Worker, or the script, update the checks in the same commit.
 
 ---
 

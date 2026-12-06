@@ -1,0 +1,70 @@
+name: Security QA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 14 * * 1' # Mondays 14:00 UTC: confirm the live defenses are still up
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    name: Static checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node qa/security-check.mjs
+
+  worker:
+    name: Worker abuse tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Write local test settings (Cloudflare's published test key, not a secret)
+        run: |
+          cat > .dev.vars <<'VARS'
+          TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+          TURNSTILE_SKIP_HOSTNAME_CHECK=true
+          APPS_SCRIPT_URL=http://127.0.0.1:8799/exec
+          SHARED_SECRET=local-test-secret-0123456789abcdef
+          VARS
+      - name: Start the Worker locally
+        run: |
+          npx wrangler dev --port 8787 > wrangler.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -s -o /dev/null http://127.0.0.1:8787 && exit 0
+            sleep 2
+          done
+          cat wrangler.log
+          exit 1
+      - run: npm test
+      - if: failure()
+        run: cat wrangler.log
+
+  live:
+    name: Live probes
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Give GitHub Pages time to publish
+        if: github.event_name == 'push'
+        run: sleep 90
+      - run: node qa/security-check.mjs --live
