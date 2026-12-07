@@ -65,4 +65,21 @@ writeFileSync(
   ].join('\n'),
 );
 
+// security.txt (RFC 9116): how to report a security problem. Served at
+// /.well-known/security.txt by src/site.js. Every deploy rebuilds this, so the
+// Expires date moves forward on its own; it only lapses if the site sits a
+// full year without a deploy.
+const expires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
+expires.setUTCHours(0, 0, 0, 0);
+writeFileSync(
+  path.join(DIST, 'security.txt'),
+  [
+    'Contact: mailto:hello@sparkfinderlabs.com',
+    `Expires: ${expires.toISOString()}`,
+    'Preferred-Languages: en',
+    'Canonical: https://sparkfinderlabs.com/.well-known/security.txt',
+    '',
+  ].join('\n'),
+);
+
 console.log(`Built dist/ with ${pages.length} pages and ${hashes.size} inline script hashes`);

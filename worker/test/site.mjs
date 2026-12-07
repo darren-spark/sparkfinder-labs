@@ -41,6 +41,10 @@ for (const hidden of [
   check(`${hidden} is not published`, r.status === 404, `HTTP ${r.status}`);
 }
 
+r = await get('/.well-known/security.txt');
+body = await r.text();
+check('security.txt is published', r.status === 200 && /^Contact: /m.test(body) && /^Expires: /m.test(body), `HTTP ${r.status}`);
+
 r = await get('/api/contact');
 check('GET /api/contact is refused (405)', r.status === 405, `HTTP ${r.status}`);
 r = await get('/api/anything-else');
@@ -52,6 +56,12 @@ check('POST to a page does not reach the form', r.status >= 400, `HTTP ${r.statu
 if (new URL(SITE).hostname === 'sparkfinderlabs.com') {
   r = await fetch('https://www.sparkfinderlabs.com/contact.html', { redirect: 'manual' });
   check('www redirects to the bare domain', r.status === 301 && r.headers.get('location') === 'https://sparkfinderlabs.com/contact.html', `HTTP ${r.status} ${r.headers.get('location')}`);
+}
+
+// http:// must redirect to https:// (only checkable on the real domain)
+if (new URL(SITE).hostname === 'sparkfinderlabs.com') {
+  r = await fetch('http://sparkfinderlabs.com/contact.html', { redirect: 'manual' });
+  check('http redirects to https', r.status === 301 && r.headers.get('location') === 'https://sparkfinderlabs.com/contact.html', `HTTP ${r.status} ${r.headers.get('location')}`);
 }
 
 console.log(failures ? `\n${failures} check(s) failed` : '\nAll checks passed');
