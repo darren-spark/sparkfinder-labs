@@ -16,6 +16,10 @@ Opening `index.html` directly also works for looking at pages, but the contact f
 
 ### Deploy
 
+Pushing to `main` deploys the site. Cloudflare (Workers Builds) is connected to this repo: it runs `npm run build` and `npx wrangler deploy` in `worker/`. Build history is on the Worker's Deployments tab in the Cloudflare dashboard.
+
+To deploy by hand instead:
+
 ```bash
 cd worker
 npm run deploy   # builds dist/ and publishes to sparkfinderlabs.com
