@@ -184,7 +184,7 @@ To test the Worker locally, see the notes at the top of `worker/test/run.mjs`.
 
 ## Custom Domain Setup
 
-The domain's DNS is hosted at Cloudflare (the registrar is Dynadot). `worker/wrangler.jsonc` lists `sparkfinderlabs.com` and `www.sparkfinderlabs.com` as custom domains, and Cloudflare manages their DNS records and HTTPS certificates. `www` redirects to the bare domain.
+The domain's DNS is hosted at Cloudflare (the registrar is Dynadot). `worker/wrangler.jsonc` lists `sparkfinderlabs.com` and `www.sparkfinderlabs.com` as custom domains, and Cloudflare manages their DNS records and HTTPS certificates. `www` and plain `http://` redirect to `https://sparkfinderlabs.com`. The Worker also serves `/.well-known/security.txt` (written by `worker/build.mjs`).
 
 Email for the domain runs on Google Workspace. Its MX and SPF records live in the same Cloudflare DNS zone and must not be removed.
 
