@@ -1,6 +1,8 @@
 // The site Worker: serves the pages in ../dist and the contact form at
 // /api/contact. Build dist first:  node worker/build.mjs
-//   npx wrangler dev    -c wrangler.site.jsonc --port 8788
+//   npx wrangler dev    -c wrangler.site.jsonc --port 8788 --local-upstream 127.0.0.1:8788
+// (without --local-upstream, local dev rewrites the live hostname in response
+// headers and the CORS tests fail)
 //   npx wrangler deploy -c wrangler.site.jsonc
 {
   "$schema": "node_modules/wrangler/config-schema.json",

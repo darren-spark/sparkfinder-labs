@@ -55,7 +55,7 @@ jobs:
       - name: Build the site folder and start the site Worker locally
         run: |
           node build.mjs
-          npx wrangler dev -c wrangler.site.jsonc --port 8788 > wrangler-site.log 2>&1 &
+          npx wrangler dev -c wrangler.site.jsonc --port 8788 --local-upstream 127.0.0.1:8788 > wrangler-site.log 2>&1 &
           for i in $(seq 1 30); do
             curl -s -o /dev/null http://127.0.0.1:8788/contact.html && exit 0
             sleep 2

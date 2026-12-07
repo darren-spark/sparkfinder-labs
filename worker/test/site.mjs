@@ -2,7 +2,7 @@
 // security headers, and nothing outside the public file list is reachable.
 //
 //   1. node worker/build.mjs
-//   2. npx wrangler dev -c wrangler.site.jsonc --port 8788
+//   2. npx wrangler dev -c wrangler.site.jsonc --port 8788 --local-upstream 127.0.0.1:8788
 //   3. node test/site.mjs            (or SITE_URL=https://... node test/site.mjs)
 const SITE = (process.env.SITE_URL || 'http://127.0.0.1:8788').replace(/\/$/, '');
 
