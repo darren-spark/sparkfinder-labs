@@ -1,0 +1,34 @@
+// The site Worker: serves the pages in ../dist and the contact form at
+// /api/contact. Build dist first:  node worker/build.mjs
+//   npx wrangler dev    -c wrangler.site.jsonc --port 8788
+//   npx wrangler deploy -c wrangler.site.jsonc
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sparkfinder-site",
+  "main": "src/site.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "../dist",
+    "binding": "ASSETS",
+    // Keep the same addresses GitHub Pages used (/contact.html, not /contact)
+    "html_handling": "none",
+    // Pages are served without running the Worker; only /api/* runs code
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    // Origins allowed to submit the form
+    "ALLOWED_ORIGINS": "https://sparkfinderlabs.com,https://www.sparkfinderlabs.com,https://sparkfinder-site.darren-afb.workers.dev"
+  },
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      "namespace_id": "4302",
+      // 5 submissions per visitor IP per minute
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ]
+  // Secrets (not stored here): TURNSTILE_SECRET, APPS_SCRIPT_URL, SHARED_SECRET
+  //   npx wrangler secret put TURNSTILE_SECRET -c wrangler.site.jsonc
+}

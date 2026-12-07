@@ -52,8 +52,22 @@ jobs:
           cat wrangler.log
           exit 1
       - run: npm test
+      - name: Build the site folder and start the site Worker locally
+        run: |
+          node build.mjs
+          npx wrangler dev -c wrangler.site.jsonc --port 8788 > wrangler-site.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -s -o /dev/null http://127.0.0.1:8788/contact.html && exit 0
+            sleep 2
+          done
+          cat wrangler-site.log
+          exit 1
+      - name: Site Worker serves only public files, with security headers
+        run: node test/site.mjs
+      - name: Site Worker passes the same abuse tests at /api/contact
+        run: WORKER_URL=http://127.0.0.1:8788/api/contact npm test
       - if: failure()
-        run: cat wrangler.log
+        run: cat wrangler.log wrangler-site.log
 
   live:
     name: Live probes
