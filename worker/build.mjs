@@ -22,15 +22,11 @@ mkdirSync(DIST);
 for (const dir of PUBLIC_DIRS) cpSync(path.join(ROOT, dir), path.join(DIST, dir), { recursive: true });
 for (const file of [...PUBLIC_FILES, ...pages]) cpSync(path.join(ROOT, file), path.join(DIST, file));
 
-// On the Worker the form posts to its own origin. The source file keeps the
-// old cross-origin address until GitHub Pages is retired.
-const mainJsPath = path.join(DIST, 'js', 'main.js');
-const mainJs = readFileSync(mainJsPath, 'utf8');
-const endpointLine = /const FORM_ENDPOINT = '[^']+';/;
-if (!endpointLine.test(mainJs)) {
-  throw new Error('build: could not find FORM_ENDPOINT in js/main.js');
+// The form must post to this site's own origin, never to another host.
+const mainJs = readFileSync(path.join(DIST, 'js', 'main.js'), 'utf8');
+if (!mainJs.includes("const FORM_ENDPOINT = '/api/contact';")) {
+  throw new Error("build: js/main.js must set FORM_ENDPOINT to '/api/contact'");
 }
-writeFileSync(mainJsPath, mainJs.replace(endpointLine, "const FORM_ENDPOINT = '/api/contact';"));
 
 // Inline scripts are allowed by hash, so no other inline script can run.
 const hashes = new Set();

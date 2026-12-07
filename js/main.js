@@ -6,9 +6,10 @@
 (function () {
     'use strict';
 
-    // The contact form posts to the Cloudflare Worker in worker/, which checks
-    // Turnstile and forwards to Google Apps Script. Both values are public.
-    const FORM_ENDPOINT = 'https://sparkfinder-contact.darren-afb.workers.dev';
+    // The contact form posts to this site's own Worker (worker/src/site.js),
+    // which checks Turnstile and forwards to Google Apps Script. Both values
+    // are public.
+    const FORM_ENDPOINT = '/api/contact';
     const TURNSTILE_SITE_KEY = '0x4AAAAAAGjE8cfn_8ZAmxCC';
 
     let turnstileWidgetId = null;

@@ -49,5 +49,11 @@ check('unknown /api path is a JSON 404', r.status === 404 && (r.headers.get('con
 r = await get('/', { method: 'POST', body: '{}' });
 check('POST to a page does not reach the form', r.status >= 400, `HTTP ${r.status}`);
 
+// www must redirect to the bare domain (only checkable on the real domain)
+if (new URL(SITE).hostname === 'sparkfinderlabs.com') {
+  r = await fetch('https://www.sparkfinderlabs.com/contact.html', { redirect: 'manual' });
+  check('www redirects to the bare domain', r.status === 301 && r.headers.get('location') === 'https://sparkfinderlabs.com/contact.html', `HTTP ${r.status} ${r.headers.get('location')}`);
+}
+
 console.log(failures ? `\n${failures} check(s) failed` : '\nAll checks passed');
 process.exit(failures ? 1 : 0);

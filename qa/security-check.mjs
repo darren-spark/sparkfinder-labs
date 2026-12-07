@@ -45,7 +45,7 @@ check('Form checks the response before showing success', /response\.ok\s*&&\s*re
 
 // 3. The form posts to the Worker and sends a Turnstile token.
 const endpoint = (mainJs.match(/FORM_ENDPOINT\s*=\s*'([^']+)'/) || [])[1] || '';
-check('Form endpoint is the Cloudflare Worker', /^https:\/\/[a-z0-9.-]+\.workers\.dev$/.test(endpoint), endpoint);
+check("Form endpoint is this site's own Worker (/api/contact)", endpoint === '/api/contact', endpoint);
 check('Form sends a Turnstile token', /turnstileToken/.test(mainJs) && /turnstile\/v0\/api\.js/.test(contact));
 
 // 4. The three inquiry-type lists must match, or real inquiries get rejected.
@@ -97,20 +97,20 @@ if (LIVE) {
   const body = JSON.stringify({ name: 'QA probe', email: 'qa@example.com', company: '', inquiry_type: options[0] || 'x', message: 'QA probe', website: '', turnstileToken: '' });
   const json = { 'Content-Type': 'application/json' };
 
-  let r = await probe(endpoint, { method: 'GET' });
+  let r = await probe(SITE + endpoint, { method: 'GET' });
   check('Worker refuses GET (405)', r.status === 405, `got ${r.status}`);
 
-  r = await probe(endpoint, { method: 'POST', headers: json, body });
+  r = await probe(SITE + endpoint, { method: 'POST', headers: json, body });
   check('Worker refuses a post with no Origin, as a script would send (403)', r.status === 403, `got ${r.status}`);
 
-  r = await probe(endpoint, { method: 'POST', headers: { ...json, Origin: 'https://evil.example' }, body });
+  r = await probe(SITE + endpoint, { method: 'POST', headers: { ...json, Origin: 'https://evil.example' }, body });
   check('Worker refuses a post from another site (403)', r.status === 403, `got ${r.status}`);
 
-  r = await probe(endpoint, { method: 'POST', headers: { ...json, Origin: SITE }, body });
+  r = await probe(SITE + endpoint, { method: 'POST', headers: { ...json, Origin: SITE }, body });
   check('Worker refuses a post without a Turnstile token (403)', r.status === 403 && r.json?.code === 'turnstile', `got ${r.status} ${JSON.stringify(r.json)}`);
 
   const liveJs = await probe(`${SITE}/js/main.js?qa=${Date.now()}`);
-  check('Live site posts to the Worker, not to Apps Script', liveJs.text.includes(endpoint) && !/script\.google\.com/.test(liveJs.text), `status ${liveJs.status}`);
+  check('Live site posts to its own Worker, not to Apps Script', liveJs.text.includes(`FORM_ENDPOINT = '${endpoint}'`) && !/script\.google\.com|workers\.dev/.test(liveJs.text), `status ${liveJs.status}`);
 
   const liveContact = await probe(`${SITE}/contact.html?qa=${Date.now()}`);
   check('Live contact page loads Turnstile', /turnstile\/v0\/api\.js/.test(liveContact.text), `status ${liveContact.status}`);

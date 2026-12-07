@@ -78,7 +78,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Give GitHub Pages time to publish
+      - name: Give the deploy time to publish
         if: github.event_name == 'push'
         run: sleep 90
       - run: node qa/security-check.mjs --live
+      - name: Live site serves only public files, with security headers
+        run: SITE_URL=https://sparkfinderlabs.com node worker/test/site.mjs
