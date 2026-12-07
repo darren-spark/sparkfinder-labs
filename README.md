@@ -1,21 +1,27 @@
 # SparkFinder Labs Website
 
-A professional, lightweight consulting website built with pure HTML5, CSS3, and JavaScript. Designed for GitHub Pages hosting with Google Apps Script form handling.
+A professional, lightweight consulting website built with pure HTML5, CSS3, and JavaScript. Served by one Cloudflare Worker, which also runs the contact form and forwards inquiries to Google Apps Script.
 
 ## Quick Start
 
 ### Local Preview
 
-1. Open `index.html` in your web browser
-2. Or use a local server: `python3 -m http.server 8000` then visit `http://localhost:8000`
+```bash
+cd worker
+npm install
+npm run dev      # builds dist/ and serves it at http://127.0.0.1:8788
+```
 
-### Deploy to GitHub Pages
+Opening `index.html` directly also works for looking at pages, but the contact form only works through the Worker.
 
-1. Create a new GitHub repository
-2. Upload all files to the repository
-3. Go to Settings → Pages
-4. Set Source to "Deploy from a branch" and select `main` (or `master`)
-5. Your site will be live at `https://yourusername.github.io/repository-name/`
+### Deploy
+
+```bash
+cd worker
+npm run deploy   # builds dist/ and publishes to sparkfinderlabs.com
+```
+
+Only the pages, `css/`, `js/`, `images/`, `robots.txt`, and `sitemap.xml` are published. `worker/build.mjs` holds that list.
 
 ---
 
@@ -42,7 +48,8 @@ sparkfinder-labs/
 ├── sitemap.xml             # Page list for search engines
 ├── robots.txt              # Points search engines to the sitemap
 ├── google-apps-script.js   # Form backend code (for Google)
-├── CNAME                   # Custom domain
+├── worker/                 # The Cloudflare Worker that serves the site and the form
+├── qa/                     # Security checks
 └── README.md               # This file
 ```
 
@@ -146,7 +153,7 @@ Never put the secret in the code. This repository is public.
 
 ### Step 5: Deploy the Cloudflare Worker
 
-The site never talks to Apps Script directly. It posts to the Worker in `worker/`, which checks the Cloudflare Turnstile token, rate-limits by visitor, validates the fields, and forwards the inquiry to Apps Script with the shared secret. Posts that reach the script without the secret are rejected and logged to the "Rejected" tab.
+The site never talks to Apps Script directly. It posts to `/api/contact` on its own Worker (`worker/`), which checks the Cloudflare Turnstile token, rate-limits by visitor, validates the fields, and forwards the inquiry to Apps Script with the shared secret. Posts that reach the script without the secret are rejected and logged to the "Rejected" tab.
 
 ```bash
 cd worker
@@ -155,10 +162,10 @@ npx wrangler login
 npx wrangler secret put TURNSTILE_SECRET   # Turnstile widget secret key
 npx wrangler secret put SHARED_SECRET      # same value as the script property
 npx wrangler secret put APPS_SCRIPT_URL    # Web App URL from Step 4
-npx wrangler deploy
+npm run deploy
 ```
 
-`js/main.js` holds the two public values: the Worker URL (`FORM_ENDPOINT`) and the Turnstile site key (`TURNSTILE_SITE_KEY`).
+`js/main.js` holds the two public values: the form address (`FORM_ENDPOINT`, always `/api/contact`) and the Turnstile site key (`TURNSTILE_SITE_KEY`).
 
 To test the Worker locally, see the notes at the top of `worker/test/run.mjs`.
 
@@ -173,40 +180,9 @@ To test the Worker locally, see the notes at the top of `worker/test/run.mjs`.
 
 ## Custom Domain Setup
 
-### Step 1: Configure CNAME File
+The domain's DNS is hosted at Cloudflare (the registrar is Dynadot). `worker/wrangler.jsonc` lists `sparkfinderlabs.com` and `www.sparkfinderlabs.com` as custom domains, and Cloudflare manages their DNS records and HTTPS certificates. `www` redirects to the bare domain.
 
-1. Open the `CNAME` file
-2. Replace the contents with your domain:
-   ```
-   www.sparkfinderlabs.com
-   ```
-   Or for apex domain:
-   ```
-   sparkfinderlabs.com
-   ```
-
-### Step 2: Configure DNS
-
-Add these records at your domain registrar:
-
-**For www subdomain:**
-| Type | Name | Value |
-|------|------|-------|
-| CNAME | www | yourusername.github.io |
-
-**For apex domain (sparkfinderlabs.com):**
-| Type | Name | Value |
-|------|------|-------|
-| A | @ | 185.199.108.153 |
-| A | @ | 185.199.109.153 |
-| A | @ | 185.199.110.153 |
-| A | @ | 185.199.111.153 |
-
-### Step 3: Enable HTTPS
-
-1. Go to your repository Settings → Pages
-2. Wait for DNS to propagate (can take up to 24 hours)
-3. Check "Enforce HTTPS" once available
+Email for the domain runs on Google Workspace. Its MX and SPF records live in the same Cloudflare DNS zone and must not be removed.
 
 ---
 
@@ -225,9 +201,11 @@ To let people book a call directly, add a link to your scheduling page in the si
 
 ## Security Features
 
-The pages are static, but the contact form has a backend, and that backend is the attack surface. Each item below is enforced by a check in `qa/security-check.mjs` or `worker/test/run.mjs`.
+The pages are static, but the contact form has a backend, and that backend is the attack surface. Each item below is enforced by a check in `qa/security-check.mjs` or `worker/test/`.
 
-- **HTTPS enforced**: GitHub Pages provides the certificate
+- **HTTPS enforced**: Cloudflare provides the certificate
+- **Security headers**: every page sends a Content-Security-Policy and cannot be framed by another site
+- **Only public files are published**: the Worker source, the Apps Script file, and the QA scripts are not reachable on the site
 - **Backend address is private**: the Apps Script URL lives only in the Worker's secrets, never in files served to browsers
 - **Shared secret**: Apps Script rejects any post that does not carry the secret the Worker adds
 - **Bot check**: the Worker verifies a Cloudflare Turnstile token server-side before forwarding
@@ -240,8 +218,8 @@ The pages are static, but the contact form has a backend, and that backend is th
 
 ```bash
 node qa/security-check.mjs          # static checks, run before every push
-node qa/security-check.mjs --live   # also probes the deployed Worker and site
-cd worker && npm test               # abuse tests against a local Worker (see worker/test/run.mjs)
+node qa/security-check.mjs --live   # also probes the live site and form
+cd worker && npm test               # header and abuse tests against a local Worker (start it first with npm run dev)
 ```
 
 GitHub Actions (`.github/workflows/qa.yml`) runs all three on every push and pull request, and repeats the live probes every Monday.
@@ -255,7 +233,7 @@ The original form had none of these protections: the Apps Script URL was in `js/
 The site is already optimized, but you can further improve:
 
 1. **Compress images**: Use tools like [TinyPNG](https://tinypng.com)
-2. **Enable caching**: GitHub Pages handles this automatically
+2. **Caching**: Cloudflare handles this automatically
 
 ---
 
@@ -275,8 +253,9 @@ Tested and working in:
 
 ### Form not submitting?
 1. Check browser console for errors (F12 → Console)
-2. Verify the Apps Script is deployed and URL is correct
-3. Ensure Apps Script permissions are granted
+2. Check the Worker's logs in the Cloudflare dashboard
+3. Verify the Apps Script is deployed and the Worker's `APPS_SCRIPT_URL` secret is correct
+4. Ensure Apps Script permissions are granted
 
 ### Styles not loading?
 1. Make sure file paths are correct
@@ -284,8 +263,7 @@ Tested and working in:
 
 ### Custom domain not working?
 1. DNS changes can take 24-48 hours
-2. Verify CNAME file has no extra spaces/lines
-3. Check DNS records are correct
+2. Check the custom domains on the Worker in the Cloudflare dashboard
 
 ### Images not showing?
 1. Verify files exist in the `images/` folder
@@ -298,7 +276,7 @@ Tested and working in:
 
 For questions about:
 - **Website edits**: Check this README first
-- **GitHub Pages**: See [GitHub Pages documentation](https://docs.github.com/en/pages)
+- **Cloudflare Workers**: See [Workers documentation](https://developers.cloudflare.com/workers/)
 - **Google Apps Script**: See [Apps Script documentation](https://developers.google.com/apps-script)
 
 ---

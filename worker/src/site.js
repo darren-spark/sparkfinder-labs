@@ -6,7 +6,7 @@
  *
  *   POST /api/contact  ->  the contact form gateway in ./index.js
  *
- * Config: wrangler.site.jsonc
+ * Config: wrangler.jsonc
  */
 import contact from './index.js';
 

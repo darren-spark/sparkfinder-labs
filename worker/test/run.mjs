@@ -1,6 +1,6 @@
-// Local end-to-end test for the contact Worker.
+// Abuse tests for the contact form at /api/contact.
 //
-//   1. In one terminal:  npx wrangler dev --port 8787   (uses .dev.vars)
+//   1. In one terminal:  npm run dev      (uses .dev.vars)
 //   2. In another:       npm test
 //
 // .dev.vars needs Cloudflare's published Turnstile TEST secret and a mock
@@ -11,7 +11,7 @@
 //   SHARED_SECRET=local-test-secret-0123456789abcdef
 import http from 'node:http';
 
-const WORKER = process.env.WORKER_URL || 'http://127.0.0.1:8787';
+const WORKER = process.env.WORKER_URL || 'http://127.0.0.1:8788/api/contact';
 const ORIGIN = 'https://sparkfinderlabs.com';
 const SECRET = 'local-test-secret-0123456789abcdef';
 const DUMMY_TOKEN = 'XXXX.DUMMY.TOKEN.XXXX';

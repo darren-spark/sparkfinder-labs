@@ -1,4 +1,4 @@
-// Builds dist/, the folder the site Worker serves (see wrangler.site.jsonc).
+// Builds dist/, the folder the site Worker serves (see wrangler.jsonc).
 //
 //   node worker/build.mjs
 //

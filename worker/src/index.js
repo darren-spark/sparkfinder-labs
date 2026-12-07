@@ -1,7 +1,7 @@
 /**
- * SparkFinder Labs - contact form gateway (Cloudflare Worker)
+ * SparkFinder Labs - contact form gateway
  *
- * Browser -> this Worker -> Google Apps Script.
+ * Browser -> /api/contact (routed here by ./site.js) -> Google Apps Script.
  * The Worker is the only caller that knows the Apps Script URL and the shared
  * secret, so the script cannot be posted to directly.
  *
@@ -44,7 +44,7 @@ export default {
     if (request.method !== 'POST') {
       return json({ ok: false, error: 'Method not allowed.' }, 405, { ...cors, Allow: 'POST, OPTIONS' });
     }
-    // Browsers always send Origin on a cross-site POST. Scripts that omit or
+    // Browsers always send Origin on a POST from a page. Scripts that omit or
     // fake it are stopped by Turnstile below; this is the cheap first filter.
     if (!originAllowed) {
       return json({ ok: false, error: 'Forbidden.' }, 403, cors);

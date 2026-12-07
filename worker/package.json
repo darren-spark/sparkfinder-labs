@@ -1,11 +1,12 @@
 {
-  "name": "sparkfinder-contact",
+  "name": "sparkfinder-site",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "test": "node test/run.mjs"
+    "build": "node build.mjs",
+    "dev": "node build.mjs && wrangler dev --port 8788 --local-upstream 127.0.0.1:8788",
+    "deploy": "node build.mjs && wrangler deploy",
+    "test": "node test/site.mjs && node test/run.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.157.0"
